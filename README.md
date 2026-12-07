@@ -1,8 +1,10 @@
 # Hybrid Fraud GNN | Vedant Thaker
 
-I wanted to know whether learning a graph embedding was worth the extra training step for a fraud review team. A shared device seemed like a fair test. It could connect a ring of accounts, or it could just be a busy public terminal. If I had 80 review slots, which signals would help me fill them?
+With four review slots per day for twenty synthetic test days, a tree using simple graph statistics recovered **19 of 126 positives**. A tree using the trained graph encoder found **10**. Both selected exactly 80 transactions. [Held-out transactions and review flags](results/predictions.csv)
 
-On the held-out synthetic transactions, XGBoost found **19 positives** using simple graph statistics and **10** using embeddings from the trained encoder. Keeping the encoder at its random starting weights yielded **16**. Static features alone found **7**. If I’d stopped at the comparison with the static model, I’d have given the training step credit for finding three extra cases. The untrained control is why I’d keep that conclusion open. [Held-out predictions](results/predictions.csv) · [Model comparison](results/case-study.md)
+The two review queues shared 24 transactions. Five of those were positive. Among the 56 transactions unique to each queue, simple graph features found 14 additional positives and the trained embeddings found five. Freezing the encoder at random initialization yielded 16 positives overall, compared with seven for the static model. [Model comparison](results/case-study.md)
+
+![Frozen synthetic test comparison](results/comparison.svg)
 
 ## What each tree knew
 
@@ -23,8 +25,6 @@ prior seven days of customer/device observations    current transaction
 ```
 
 I kept the XGBoost configuration and daily review budget fixed across all four inputs. The test contains 1,600 decisions and 126 positives. Across its second half, after the simulated fraud pattern changed, simple graph statistics found seven positives in 40 reviews, the trained embeddings found four, and static features found zero. The generator deliberately creates shared-device patterns. Another population could give a different ordering. [Results by period](results/metrics.json) · [Data generation and limitations](DATA_CARD.md)
-
-![Frozen synthetic test comparison](results/comparison.svg)
 
 ## Notes to self
 
@@ -49,4 +49,4 @@ The default generates 4,800 synthetic transactions, trains the encoder for 50 ep
 
 To run the encoder on a CUDA device, install a CUDA-enabled PyTorch build and pass `--encoder-device cuda`. The published results used CPU for both stages. The tree stage always runs on CPU.
 
-I built this independent portfolio experiment in November 2026 using synthetic data. The results describe this simulated queue only. [Technical references](METHOD.md) · [MIT license](LICENSE)
+The transactions and labels come from the simulator. [Dataset and split](DATA_CARD.md) · [Graph construction and references](METHOD.md) · [MIT license](LICENSE)
