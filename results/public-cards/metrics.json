@@ -1,0 +1,82 @@
+{
+  "source": "https://storage.googleapis.com/download.tensorflow.org/data/creditcard.csv",
+  "sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "features": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "Amount"
+  ],
+  "split_seconds": 86400,
+  "reviews_per_hour": 5,
+  "train_rows": 144786,
+  "train_frauds": 281,
+  "test_rows": 140021,
+  "test_frauds": 211,
+  "models": {
+    "largest_amount": {
+      "reviewed": 120,
+      "caught": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "average_precision": 0.001849809854113536
+    },
+    "logistic": {
+      "reviewed": 120,
+      "caught": 67,
+      "precision": 0.5583333333333333,
+      "recall": 0.3175355450236967,
+      "average_precision": 0.6422924709260788
+    },
+    "xgboost": {
+      "reviewed": 120,
+      "caught": 80,
+      "precision": 0.6666666666666666,
+      "recall": 0.3791469194312796,
+      "average_precision": 0.7535021727647763
+    }
+  },
+  "exact_duplicate_sensitivity": {
+    "test_rows": 139490,
+    "test_frauds": 201,
+    "models": {
+      "largest_amount": {
+        "caught": 0,
+        "reviewed": 120
+      },
+      "logistic": {
+        "caught": 67,
+        "reviewed": 120
+      },
+      "xgboost": {
+        "caught": 80,
+        "reviewed": 120
+      }
+    }
+  }
+}
